@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deven | AI Command Center</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <header>
+      <h1>AI Command Center</h1>
+      <p class="subtitle">Personal Intelligence Dashboard for Deven</p>
+    </header>
+
+    <main class="dashboard-grid">
+      <!-- LLM Router Simulator -->
+      <section class="card" id="llm-router">
+        <h2>LLM Tier Router</h2>
+        <div class="router-input-container">
+          <input type="text" id="router-input" placeholder="Enter a complex request..." autocomplete="off">
+        </div>
+        <div class="tier-display" id="tier-display">
+          <div class="tier-card" data-tier="1">
+            <div class="tier-header">
+              <span class="tier-name">Tier 1: 8B Model</span>
+              <span class="tier-speed">~120 t/s</span>
+            </div>
+          </div>
+          <div class="tier-card" data-tier="2">
+            <div class="tier-header">
+              <span class="tier-name">Tier 2: Gemma 4 26B-A4B</span>
+              <span class="tier-speed">~45 t/s</span>
+            </div>
+          </div>
+          <div class="tier-card" data-tier="3">
+            <div class="tier-header">
+              <span class="tier-name">Tier 3: 32B Model</span>
+              <span class="tier-speed">~15 t/s</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TTS Profile Card -->
+      <section class="card" id="tts-profile">
+        <h2>Chatterbox TTS</h2>
+        <div class="tts-preview-container">
+          <div class="voice-profile">
+            <p style="font-weight: 600; margin-bottom: 4px;">Profile: Winter Chill</p>
+            <p style="color: var(--muted); font-size: 0.85rem; margin-bottom: 16px;">Speed: 0.85x | Pitch: Neutral</p>
+            <div class="btn-group">
+              <button onclick="previewTTS('Hello Deven, your command center is online.')">Preview</button>
+              <button class="secondary" onclick="stopTTS()">Stop</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hardware & Node Status -->
+      <section class="card" id="node-status">
+        <h2>Node Status</h2>
+        <div class="status-grid">
+          <div class="status-item">
+            <span class="status-label">Windows Desktop</span>
+            <span class="status-value"><div class="dot"></div> RTX 5080</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">MacBook M5</span>
+            <span class="status-value"><div class="dot"></div> Active</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">iPhone Bridge</span>
+            <span class="status-value"><div class="dot"></div> Apple Contacts</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Tailscale Mesh</span>
+            <span class="status-value"><div class="dot" style="background: var(--success)"></div> Connected</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chief of Staff Checklist -->
+      <section class="card" id="cos-checklist">
+        <h2>Winter Break CoS Build</h2>
+        <div id="checklist-container">
+          <!-- Items injected by JS -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

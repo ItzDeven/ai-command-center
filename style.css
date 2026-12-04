@@ -1,0 +1,214 @@
+:root {
+  --bg: #0a0a0a;
+  --surface: rgba(28, 28, 30, 0.7);
+  --surface-hover: rgba(44, 44, 46, 0.8);
+  --border: rgba(255, 255, 255, 0.08);
+  --accent: #007AFF;
+  --text: #ffffff;
+  --muted: #8e8e93;
+  --success: #34c759;
+  --warning: #ff9f0a;
+  --error: #ff453a;
+  --font-main: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-main);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+header {
+  margin-bottom: 48px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
+}
+
+.card:hover {
+  background: var(--surface-hover);
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin-bottom: 20px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* LLM Router Styles */
+.router-input-container {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+#router-input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: white;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+#router-input:focus {
+  border-color: var(--accent);
+}
+
+.tier-display {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tier-card {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  opacity: 0.4;
+  transition: all 0.3s ease;
+}
+
+.tier-card.active {
+  opacity: 1;
+  border-color: var(--accent);
+  background: rgba(0, 122, 255, 0.1);
+}
+
+.tier-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+
+.tier-name { font-weight: 600; }
+.tier-speed { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* TTS Styles */
+.tts-preview-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.voice-profile {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 16px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.btn-group {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+button {
+  cursor: pointer;
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 500;
+  transition: opacity 0.2s ease, transform 0.1s ease;
+}
+
+button:active { transform: scale(0.98); }
+button.secondary { background: var(--surface-hover); border: 1px solid var(--border); color: white; }
+
+/* Status Grid */
+.status-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.status-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.status-item:last-child { border-bottom: none; }
+
+.status-label { color: var(--muted); font-size: 0.9rem; }
+.status-value { font-weight: 500; display: flex; align-items: center; gap: 6px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
+
+/* Checklist Styles */
+.checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.checklist-item:last-child { border-bottom: none; }
+
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.checked-text {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+@media (max-width: 768px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+}
