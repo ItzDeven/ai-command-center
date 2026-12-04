@@ -37,17 +37,45 @@ routerInput.addEventListener('input', updateRouter);
 
 // --- TTS Logic ---
 let synth = window.speechSynthesis;
+let currentVoiceProfile = 'chatterbox_natural';
 
-function previewTTS(text) {
+function setVoice(profile, defaultSpeed) {
+  currentVoiceProfile = profile;
+  const slider = document.getElementById('tts-speed-slider');
+  slider.value = defaultSpeed;
+  updateSpeedDisplay();
+}
+
+function updateSpeedDisplay() {
+  const slider = document.getElementById('tts-speed-slider');
+  document.getElementById('speed-val').innerText = parseFloat(slider.value).toFixed(2);
+}
+
+function previewTTS() {
   if (synth.speaking) synth.cancel();
+  
+  const text = document.getElementById('tts-input').value;
+  const speed = parseFloat(document.getElementById('tts-speed-slider').value);
+  
   const utterance = new SpeechSynthesisUtterance(text);
-  utterance.rate = 0.85; // Chatterbox profile speed
+  utterance.rate = speed;
+
+  // Attempt to find a British voice for Kokoro profile
+  if (currentVoiceProfile === 'kokoro_british') {
+    const voices = synth.getVoices();
+    const britishVoice = voices.find(v => v.lang.startsWith('en-GB'));
+    if (britishVoice) utterance.voice = britishVoice;
+  }
+
   synth.speak(utterance);
 }
 
 function stopTTS() {
   synth.cancel();
 }
+
+// Speed slider listener
+document.getElementById('tts-speed-slider').addEventListener('input', updateSpeedDisplay);
 
 // --- Checklist Logic ---
 const checklistContainer = document.getElementById('checklist-container');
@@ -87,4 +115,6 @@ function initChecklist() {
 // Initialize everything
 document.addEventListener('DOMContentLoaded', () => {
   initChecklist();
+  // Pre-load voices for TTS logic
+  window.speechSynthesis.getVoices();
 });

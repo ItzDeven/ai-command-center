@@ -48,10 +48,26 @@
         <h2>Chatterbox TTS</h2>
         <div class="tts-preview-container">
           <div class="voice-profile">
-            <p style="font-weight: 600; margin-bottom: 4px;">Profile: Winter Chill</p>
-            <p style="color: var(--muted); font-size: 0.85rem; margin-bottom: 16px;">Speed: 0.85x | Pitch: Neutral</p>
+            <p style="font-weight: 600; margin-bottom: 12px;">Voice Profile Selection</p>
+            <div class="btn-group" style="flex-wrap: wrap; justify-content: center; margin-bottom: 20px;">
+              <button onclick="setVoice('chatterbox_natural', 0.85)">Chatterbox Natural (0.85x)</button>
+              <button onclick="setVoice('chatterbox_standard', 1.0)" class="secondary">Standard (1.0x)</button>
+              <button onclick="setVoice('chatterbox_fast', 1.15)" class="secondary">Fast (1.15x)</button>
+              <button onclick="setVoice('kokoro_british', 1.0)" class="secondary">Kokoro British</button>
+            </div>
+
+            <div style="text-align: left; margin-bottom: 16px;">
+              <label style="font-size: 0.85rem; color: var(--muted); display: block; margin-bottom: 8px;">Custom Sample Text</label>
+              <textarea id="tts-input" style="width: 100%; background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 8px; padding: 12px; color: white; font-family: inherit; min-height: 60px; resize: vertical;">Hello Deven, your command center is online.</textarea>
+            </div>
+
+            <div style="text-align: left; margin-bottom: 20px;">
+              <label style="font-size: 0.85rem; color: var(--muted); display: block; margin-bottom: 8px;">Playback Speed: <span id="speed-val">1.0</span>x</label>
+              <input type="range" id="tts-speed-slider" min="0.5" max="2.0" step="0.05" value="1.0" style="width: 100%; accent-color: var(--accent);">
+            </div>
+
             <div class="btn-group">
-              <button onclick="previewTTS('Hello Deven, your command center is online.')">Preview</button>
+              <button onclick="previewTTS()" style="flex: 1;">Preview</button>
               <button class="secondary" onclick="stopTTS()">Stop</button>
             </div>
           </div>
