@@ -21,7 +21,10 @@ function updateRouter() {
   if (val.includes('hello') || val.includes('hi') || val.includes('time')) {
     // Tier 1: Fast/Simple
     tierCards[0].classList.add('active');
-  } else if (val.length > 50 || val.includes('analyze') || val.includes('reason')) {
+  } else if (
+    val.length > 50 || 
+    ['physics', 'calculus', 'proof', 'debug', 'async', 'essay', 'plan', 'analyze', 'deep'].some(word => val.includes(word))
+  ) {
     // Tier 3: Complex/Deep reasoning
     tierCards[2].classList.add('active');
   } else {
